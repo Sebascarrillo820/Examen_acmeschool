@@ -70,7 +70,8 @@ function renderDashboard(user, activeSection = "home") {
    { id: "home", label: "Inicio", icon: "⌂" },
    { id: "users", label: "Gestión de usuarios", icon: "♙" },
    { id: "exams", label: "Gestión de exámenes", icon: "▤" },
-   { id: "results", label: "Resultados", icon: "◷" }
+   { id: "results", label: "Resultados", icon: "◷" },
+   { id: "asignaturas", label: "Gestion de asignaturas", icon: "▤" },
   ];
 
   let content = "";
@@ -105,7 +106,17 @@ function renderDashboard(user, activeSection = "home") {
 
       <results-management></results-management>
     `;
-  } else {
+  } else if (activeSection === "asignaturas") {
+    content = `
+      <p class="eyebrow">ASIGNATURAS</p>
+      <h1 class="page-title">Gestión de asignaturas</h1>
+      <p class="page-subtitle">
+        Registra, consulta, actualiza y elimina asignaturas de Acme School.
+      </p>
+      
+      <gestion-asignaturas></gestion-asignaturas>
+      `;
+  } else
     content = `
       <section class="welcome-panel">
         <div class="welcome-copy">
@@ -165,8 +176,7 @@ function renderDashboard(user, activeSection = "home") {
 
   app.innerHTML = `
     <app-header
-      user-name="${escapeHTML(user.fullName)}"
-      user-role="${escapeHTML(user.role)}">
+
     </app-header>
 
     <div class="workspace">
@@ -212,7 +222,6 @@ function renderDashboard(user, activeSection = "home") {
      renderDashboard(user, button.dataset.go);
   });
 });
-}
 
 // ==========================================
 // AUTENTICACIÓN

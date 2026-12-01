@@ -4,7 +4,8 @@ const STORAGE_KEYS = {
   users: "acme_users",
   exams: "acme_exams",
   results: "acme_results",
-  session: "acme_session"
+  session: "acme_session",
+  Asignaturas: "acme_asignaturas"
 };
 
 function readJSON(key, fallback) {
@@ -29,33 +30,42 @@ export const storage = {
     if (localStorage.getItem(STORAGE_KEYS.results) === null) {
       localStorage.setItem(STORAGE_KEYS.results, JSON.stringify(INITIAL_DATA.results));
     }
-  },
+    if (localStorage.getItem(STORAGE_KEYS.Asignaturas) === null) {
+      localStorage.setItem(STORAGE_KEYS.Asignaturas, JSON.stringify(INITIAL_DATA.Asignaturas));
+  };
 
-  getUsers() {
+  getUsers() ;{
     return readJSON(STORAGE_KEYS.users, []);
-  },
-  saveUsers(users) {
+  };
+  saveUsers(users) ;{
     localStorage.setItem(STORAGE_KEYS.users, JSON.stringify(users));
-  },
-  getExams() {
+  };
+  getExams() ;{
     return readJSON(STORAGE_KEYS.exams, []);
-  },
-  saveExams(exams) {
+  };
+  saveExams(exams) ;{
     localStorage.setItem(STORAGE_KEYS.exams, JSON.stringify(exams));
-  },
-  getResults() {
+  };
+  getResults() ;{
     return readJSON(STORAGE_KEYS.results, []);
-  },
-  saveResults(results) {
+  };
+  saveResults(results) ;{
     localStorage.setItem(STORAGE_KEYS.results, JSON.stringify(results));
-  },
-  getSession() {
+  };
+  getSession() ;{
     return readJSON(STORAGE_KEYS.session, null);
-  },
-  saveSession(session) {
+  };
+  saveSession(session) ;{
     localStorage.setItem(STORAGE_KEYS.session, JSON.stringify(session));
-  },
-  clearSession() {
+  };
+  clearSession() ;{
     localStorage.removeItem(STORAGE_KEYS.session);
+  };
+  getAsignaturas() ;{
+    return readJSON(STORAGE_KEYS.Asignaturas, []);
+  };
+  saveAsignaturas(users) ;{
+    localStorage.setItem(STORAGE_KEYS.Asignaturas, JSON.stringify(Asignaturas));
   }
-};
+}
+}

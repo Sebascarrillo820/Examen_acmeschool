@@ -1,0 +1,95 @@
+import { userService } from "../services/users.js";
+import { examService } from "../services/exams.js";
+
+// ==========================================
+// COMPONENTE: GESTIÓN DE ASIGNATURAS
+// ==========================================
+
+class UserManagement extends HTMLElement {
+  constructor() {
+    super();
+    this.attachShadow({ mode: "open" });
+    this.editingId = null;
+  }
+
+  connectedCallback() {
+    this.render();
+  }
+
+  render() {
+    const users = AsignaturasService.getAll();
+    const currentId = this.getAttribute("current-asignatura-id");
+
+    this.shadowRoot.innerHTML = `
+      <style>${componentStyles}</style>
+
+      <div class="notice" hidden></div>
+
+      <div class="layout">
+        <section class="panel">
+          <h2>Asignaturas registradas</h2>
+          <p class="muted">Consulta y administra los usuarios de Acme School.</p>
+
+          ${users.length ? `
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Asignaturas</th>
+                    <th>Asignatura</th>
+                    <th>Cargo</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${users.map(Asignaturas => `
+                    <tr>
+                      <td>
+                        <strong>${escapeHTML(Asignaturas.newAsignatura)}</strong><br>
+                        ${escapeHTML(Asignaturas.create)}
+                      </td>
+                      <td>${escapeHTML(Asignaturas.remove)}</td>
+                      <td>${escapeHTML(Asignaturas.getall)}</td>
+                      <td>
+                        <div class="actions">
+                          <button class="edit" data-edit="${escapeHTML(Asignaturas.id)}">Editar</button>
+                          <button class="delete" data-delete="${escapeHTML(Asignaturas.id)}"
+                            ${Asignaturas.id === currentId ? "disabled title='No puedes eliminar tu propia asignatura'" : ""}>
+                            Eliminar
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          ` : `<div class="empty">No hay asignaturas registradas.</div>`}
+        </section>
+
+        <section class="panel">
+          <h2>${this.editingId ? "Actualizar asignatura" : "Registrar asignatura"}</h2>
+          <p class="muted">Completa los datos del formulario.</p>
+
+          <form id="user-form" novalidate>
+            <label>Identificación</label>
+            <input name="identification" required maxlength="30">
+
+            <label>Nombre de la nueva asignatura</label>
+            <input name="newAsignatura" required maxlength="100">
+
+            <button class="primary" type="submit">
+              ${this.editingId ? "Guardar cambios" : "Registrar asignatura"}
+            </button>
+
+            ${this.editingId ? `
+              <button class="secondary" id="cancel" type="button">
+                Cancelar
+              </button>
+            ` : ""}
+          </form>
+        </section>
+      </div>
+    `;
+}
+}
